@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply bg-earth-100 text-earth-800;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-mono-id {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .stat-card-accent {
+    @apply border-l-4 border-gold-500;
+  }
+
+  .btn-primary {
+    @apply bg-gold-500 text-forest-900 font-semibold px-4 py-2 rounded-lg hover:bg-gold-600 active:bg-gold-700 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply bg-forest-700 text-gold-100 font-semibold px-4 py-2 rounded-lg hover:bg-forest-800 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-700 transition-colors focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-forest-800 font-semibold px-4 py-2 rounded-lg hover:bg-forest-100 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-400 focus:ring-offset-2;
+  }
+
+  .id-pill {
+    @apply bg-earth-100 font-mono text-earth-700 text-xs px-2 py-0.5 rounded;
+  }
+
+  .content-card {
+    @apply bg-white border border-earth-200 rounded-xl shadow-sm;
+  }
+
+  .table-header-cell {
+    @apply bg-forest-800 text-gold-100 font-semibold text-sm px-4 py-3 text-left;
+  }
+
+  .table-row-hover {
+    @apply hover:bg-forest-50 transition-colors;
+  }
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  border-radius: 0.75rem;
+  z-index: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-earth-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-earth-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-earth-400;
+}
+
+/* Shimmer animation for loading skeletons */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0efed 25%, #e7e5e4 37%, #f0efed 63%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+}
